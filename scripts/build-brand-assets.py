@@ -86,7 +86,7 @@ reg = ImageFont.truetype(str(fonts / "consola.ttf"), 30)
 small = ImageFont.truetype(str(fonts / "consola.ttf"), 24)
 draw.text((580, 205), "Omkaar", font=bold, fill=(226, 226, 240))
 draw.text((580, 275), "Chakraborty", font=bold, fill=(226, 226, 240))
-draw.text((580, 365), "Backend & Full-Stack Engineer", font=reg, fill=ACCENT)
+draw.text((580, 365), "AI Full-Stack Engineer", font=reg, fill=ACCENT)
 draw.text((580, 410), "> Bangalore, India", font=small, fill=TEXT_DIM)
 og.convert("RGB").save(PUBLIC / "og-image.png", optimize=True)
 

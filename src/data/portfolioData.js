@@ -2,7 +2,7 @@
 
 export const OWNER = {
   name: 'Omkaar Chakraborty',
-  title: 'Master of Computer Applications | Backend & Full-Stack Engineer',
+  title: 'Master of Computer Applications | AI Full-Stack Engineer',
   location: 'Bangalore, India',
   email: 'omkar.chakraborty2001@gmail.com',
   phone: '+91 83999-45212',
