@@ -1179,3 +1179,510 @@ body.terminal-maximized {
     animation: none;
   }
 }
+
+/* ================================================================
+   VIEW TOGGLE (terminal ⇄ page) + FIRST-VISIT HINT
+   ================================================================ */
+.titlebar {
+  position: relative;
+  z-index: 5;
+}
+
+.view-toggle-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.view-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  font: inherit;
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  background: transparent;
+  border: 1px dashed var(--border-dashed);
+  border-radius: 4px;
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    border-color 0.2s,
+    background 0.2s;
+}
+
+.view-toggle:hover,
+.view-toggle:focus-visible {
+  color: var(--accent);
+  border-color: var(--accent);
+  border-style: solid;
+  outline: none;
+}
+
+.view-toggle-icon {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.view-toggle.pulse {
+  color: var(--accent);
+  border-color: var(--accent);
+  border-style: solid;
+  animation: togglePulse 1.6s ease-out infinite;
+}
+
+@keyframes togglePulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 10px transparent;
+  }
+}
+
+.view-hint {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  width: 280px;
+  padding: 12px 14px;
+  background: var(--bg-window);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--text);
+  animation: fadeSlideIn 0.3s ease forwards;
+}
+
+/* Arrow pointing up at the toggle */
+.view-hint::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  right: 22px;
+  width: 10px;
+  height: 10px;
+  background: var(--bg-window);
+  border-left: 1px solid var(--accent);
+  border-top: 1px solid var(--accent);
+  transform: rotate(45deg);
+}
+
+.view-hint-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.view-hint-actions .close-btn {
+  font-size: 0.72rem;
+  padding: 4px 10px;
+}
+
+/* ================================================================
+   PAGE VIEW (simple scrollable portfolio)
+   ================================================================ */
+body.page-view {
+  display: block;
+  padding: 0;
+}
+
+.page-window {
+  max-width: 960px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: var(--bg-window);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.page-titlebar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.page-titlebar .titlebar-dot {
+  cursor: default;
+}
+.page-titlebar .titlebar-dot:hover {
+  opacity: 1;
+  transform: none;
+}
+
+.page-nav {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  font-size: 0.78rem;
+}
+
+.page-nav a {
+  color: var(--text-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.page-nav a:hover,
+.page-nav a:focus-visible {
+  color: var(--accent);
+}
+
+html:has(body.page-view) {
+  scroll-behavior: smooth;
+  scroll-padding-top: 64px;
+}
+
+.page-body {
+  padding: 28px 32px 48px;
+}
+
+.page-section {
+  padding: 28px 0 8px;
+  border-top: 1px dashed var(--border-dashed);
+  margin-top: 8px;
+}
+
+.page-section-title {
+  color: var(--accent);
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.page-section-prompt {
+  color: var(--text-muted);
+}
+
+.page-subheading {
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin: 18px 0 8px;
+}
+
+.page-text {
+  font-size: 0.85rem;
+  line-height: 1.7;
+  margin-bottom: 12px;
+  color: var(--text);
+}
+
+.page-text.accent {
+  color: var(--accent);
+}
+
+.page-dim {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  margin-bottom: 6px;
+}
+
+.page-list {
+  list-style: none;
+  font-size: 0.85rem;
+  color: var(--cyan);
+}
+
+.page-list li::before {
+  content: "◆ ";
+}
+
+.page-link {
+  color: var(--accent);
+  text-decoration: underline dotted;
+  background: none;
+  border: none;
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+
+.page-link:hover {
+  color: var(--accent-bright);
+}
+
+.project-card h3.project-name,
+.project-card p.project-desc {
+  margin-bottom: 0;
+}
+
+.project-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 0.8rem;
+}
+
+.page-quote {
+  border-left: 2px solid var(--accent);
+  padding: 4px 0 4px 16px;
+  margin: 0 0 20px;
+}
+
+.page-quote.blue {
+  border-left-color: var(--blue);
+}
+
+.page-quote blockquote {
+  font-size: 0.82rem;
+  line-height: 1.7;
+  color: var(--text);
+  font-style: italic;
+}
+
+.page-quote figcaption {
+  margin-top: 8px;
+  font-size: 0.78rem;
+}
+
+.page-quote-name {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.page-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px dashed var(--border-dashed);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.page-nav a.active {
+  color: var(--accent);
+}
+
+/* ---------- Page view: tablet (≤ 900px) ---------- */
+@media (max-width: 900px) {
+  .page-window {
+    box-shadow: none;
+  }
+  .page-body {
+    padding: 24px 24px 40px;
+  }
+  .page-body .welcome-box {
+    grid-template-columns: 1fr;
+  }
+  .page-body .welcome-left {
+    border-right: none;
+    border-bottom: 1px dashed var(--border-dashed);
+  }
+  /* Capabilities + Jump to sit side by side under the portrait */
+  .page-body .welcome-right {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .page-body .welcome-section + .welcome-section {
+    border-top: none;
+    border-left: 1px dashed var(--border-dashed);
+  }
+  .page-body .welcome-section .item {
+    gap: 12px;
+  }
+  .page-body .item .label {
+    min-width: 64px;
+  }
+  .page-nav {
+    gap: 14px;
+  }
+}
+
+/* ---------- Page view: phones (≤ 700px) ---------- */
+@media (max-width: 700px) {
+  /* Two-row sticky header: dots + toggle, then a swipeable section nav */
+  .page-titlebar {
+    flex-wrap: wrap;
+    row-gap: 10px;
+    padding: 10px 16px;
+  }
+  .page-titlebar .view-toggle-wrap,
+  .page-titlebar > .view-toggle {
+    margin-left: auto;
+  }
+  .page-nav {
+    order: 3;
+    flex: 0 0 100%;
+    justify-content: flex-start;
+    gap: 8px;
+    margin: 0 -16px;
+    padding: 0 16px 2px;
+    mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      #000 16px,
+      #000 calc(100% - 24px),
+      transparent 100%
+    );
+  }
+  .page-nav::-webkit-scrollbar {
+    display: none;
+  }
+  .page-nav a {
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 0.75rem;
+  }
+  .page-nav a.active {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+  }
+  html:has(body.page-view) {
+    scroll-padding-top: 104px;
+  }
+
+  .page-body {
+    padding: 16px 16px 40px;
+  }
+  .page-body .welcome-box {
+    margin: 12px 0 8px;
+  }
+  .page-body .welcome-left {
+    padding: 20px 16px;
+  }
+  /* Scale the portrait to the screen width (100 monospace columns) */
+  .page-body .pixel-rocket {
+    display: block;
+    font-size: min(5.4px, calc((100vw - 72px) / 60));
+  }
+  .page-body .welcome-right {
+    display: block;
+  }
+  .page-body .welcome-section + .welcome-section {
+    border-left: none;
+  }
+  /* The sticky chip nav already covers this */
+  .page-body .page-jump {
+    display: none;
+  }
+  .page-body .welcome-section {
+    padding: 14px 16px;
+  }
+
+  .page-section {
+    padding-top: 22px;
+  }
+  .page-section-title {
+    font-size: 0.95rem;
+  }
+  .page-text,
+  .page-list {
+    font-size: 0.82rem;
+  }
+
+  .page-body .project-card {
+    padding: 14px;
+  }
+  .page-body .project-card .project-name {
+    padding-right: 48px;
+  }
+  .page-body .project-card .project-stats {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  /* Skill bars: label + % on one row, full-width bar underneath */
+  .page-body .skill-bar {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    row-gap: 4px;
+    margin: 10px 0;
+  }
+  .page-body .skill-bar .skill-label {
+    min-width: 0;
+  }
+  .page-body .skill-bar .bar-track {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .page-body .client-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .page-quote {
+    padding-left: 12px;
+  }
+
+  /* Social rows must not overflow: shrink and truncate the handle */
+  .page-body .social-link {
+    padding: 12px;
+    gap: 10px;
+  }
+  .page-body .social-name {
+    min-width: 0;
+  }
+  .page-body .social-handle {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .page-footer {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .page-footer .page-link {
+    padding: 8px 0;
+  }
+}
+
+@media (max-width: 550px) {
+  .titlebar-title {
+    font-size: 0.7rem;
+  }
+  /* Terminal toggle collapses to its icon, but keep the label in page view */
+  .titlebar .view-toggle-text {
+    display: none;
+  }
+  .page-titlebar .view-toggle-text {
+    display: inline;
+  }
+  .view-hint {
+    width: 240px;
+  }
+}
+
+@media (max-width: 340px) {
+  .page-body .social-handle {
+    display: none;
+  }
+  .page-body .social-arrow {
+    margin-left: auto;
+  }
+  .page-body .client-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Touch screens: no hover-shift on cards, comfortable tap targets */
+@media (hover: none) {
+  .page-body .project-card:hover,
+  .page-body .social-link:hover {
+    transform: none;
+  }
+  .page-body .welcome-section .item .page-link {
+    display: inline-block;
+    padding: 4px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .view-toggle.pulse {
+    animation: none;
+  }
+  html:has(body.page-view) {
+    scroll-behavior: auto;
+  }
+}

@@ -144,6 +144,11 @@ function sleep(ms) {
   return new Promise((r) => setTimeout(r, ms));
 }
 
+// Survive switching to the page view and back within one visit
+let savedTheme = "dark";
+let viewHintSeen = false;
+const VIEW_HINT_IDLE_MS = 2000;
+
 // ================================================================
 // CONFETTI
 // ================================================================
@@ -224,8 +229,9 @@ function startMatrix() {
 // ================================================================
 // MAIN TERMINAL COMPONENT
 // ================================================================
-export default function Terminal() {
-  const [phase, setPhase] = useState("boot"); // boot | terminal
+export default function Terminal({ skipBoot = false, onBooted, onSwitchView }) {
+  const [phase, setPhase] = useState(skipBoot ? "terminal" : "boot"); // boot | terminal
+  const [showViewHint, setShowViewHint] = useState(false);
   const [bootText, setBootText] = useState([]);
   const [waitingForEnter, setWaitingForEnter] = useState(false);
   const bootStartedRef = useRef(false);
@@ -240,7 +246,7 @@ export default function Terminal() {
   const [autocompleteItems, setAutocompleteItems] = useState([]);
   const [acIdx, setAcIdx] = useState(-1);
   const [showClose, setShowClose] = useState(false);
-  const [currentTheme, setCurrentTheme] = useState("dark");
+  const [currentTheme, setCurrentTheme] = useState(() => savedTheme);
   const [cmdCount, setCmdCount] = useState(0);
   const [helpCount, setHelpCount] = useState(0);
   const [konamiIdx, setKonamiIdx] = useState(0);
@@ -278,11 +284,58 @@ export default function Terminal() {
   // Apply theme on change
   useEffect(() => {
     applyTheme(currentTheme);
+    savedTheme = currentTheme;
   }, [currentTheme]);
+
+  // Point first-time visitors at the page-view toggle after 2s of inactivity
+  useEffect(() => {
+    if (phase !== "terminal" || !onSwitchView || viewHintSeen) return;
+    let timer;
+    const arm = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (viewHintSeen) return;
+        viewHintSeen = true;
+        setShowViewHint(true);
+      }, VIEW_HINT_IDLE_MS);
+    };
+    const events = ["keydown", "pointerdown", "wheel", "touchstart"];
+    events.forEach((e) => window.addEventListener(e, arm, { passive: true }));
+    arm();
+    return () => {
+      clearTimeout(timer);
+      events.forEach((e) => window.removeEventListener(e, arm));
+    };
+  }, [phase, onSwitchView]);
+
+  // Hide the hint once the visitor starts typing a command
+  useEffect(() => {
+    if (!showViewHint) return;
+    const hide = (e) => {
+      if (e.target === inputRef.current) setShowViewHint(false);
+    };
+    window.addEventListener("keydown", hide);
+    return () => window.removeEventListener("keydown", hide);
+  }, [showViewHint]);
+
+  function switchToPageView() {
+    viewHintSeen = true;
+    setShowViewHint(false);
+    onSwitchView?.();
+  }
+
+  // Returning from page view: skip boot, go straight to the prompt
+  useEffect(() => {
+    if (!skipBoot) return;
+    setTimeout(() => {
+      inputRef.current?.focus();
+      resetIdleTimer();
+    }, 100);
+  }, []);
 
   // Boot sequence
   useEffect(() => {
-    if (bootStartedRef.current) return;
+    if (bootStartedRef.current || skipBoot) return;
     bootStartedRef.current = true;
 
     async function runBoot() {
@@ -313,6 +366,7 @@ export default function Terminal() {
     const handler = (e) => {
       if (e.key === "Enter" || e.type === "click") {
         setPhase("terminal");
+        onBooted?.();
         setTimeout(() => {
           inputRef.current?.focus();
           resetIdleTimer();
@@ -1438,6 +1492,49 @@ export default function Terminal() {
           <div className="titlebar-title">
             {OWNER.name.toLowerCase().replace(" ", ".")}@portfolio ~ /terminal
           </div>
+          {onSwitchView && (
+            <div className="view-toggle-wrap">
+              <button
+                type="button"
+                className={`view-toggle ${showViewHint ? "pulse" : ""}`}
+                onClick={switchToPageView}
+                aria-label="Switch to simple scrollable page view"
+                aria-describedby={showViewHint ? "viewHint" : undefined}
+              >
+                <span className="view-toggle-icon" aria-hidden="true">
+                  ☰
+                </span>
+                <span className="view-toggle-text">Page view</span>
+              </button>
+              {showViewHint && (
+                <div className="view-hint" id="viewHint" role="status">
+                  <div className="view-hint-text">
+                    Not a terminal person? Switch to a simple, scrollable
+                    version of this portfolio.
+                  </div>
+                  <div className="view-hint-actions">
+                    <button
+                      type="button"
+                      className="close-btn primary"
+                      onClick={switchToPageView}
+                    >
+                      Show me
+                    </button>
+                    <button
+                      type="button"
+                      className="close-btn"
+                      onClick={() => {
+                        setShowViewHint(false);
+                        inputRef.current?.focus();
+                      }}
+                    >
+                      Stay here
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
         </div>
 
         {/* Terminal Body */}
