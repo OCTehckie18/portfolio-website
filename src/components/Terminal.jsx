@@ -135,6 +135,8 @@ function applyTheme(name) {
   for (const [k, v] of Object.entries(vars)) {
     root.style.setProperty(k, v);
   }
+  // Lets CSS pick the right logo colour for the theme
+  root.dataset.theme = name;
 }
 
 // ================================================================
@@ -1374,6 +1376,7 @@ export default function Terminal({ skipBoot = false, onBooted, onSwitchView }) {
           />
         </div>
         <div className="boot-overlay">
+          <span className="brand-logo boot-logo" role="img" aria-label="OC logo" />
           <div className="boot-text">
             {bootText.map((line, i) => (
               <span
@@ -1490,6 +1493,7 @@ export default function Terminal({ skipBoot = false, onBooted, onSwitchView }) {
             }
           />
           <div className="titlebar-title">
+            <span className="brand-logo titlebar-logo" aria-hidden="true" />
             {OWNER.name.toLowerCase().replace(" ", ".")}@portfolio ~ /terminal
           </div>
           {onSwitchView && (

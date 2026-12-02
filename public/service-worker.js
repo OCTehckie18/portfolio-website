@@ -1,15 +1,18 @@
 // Service Worker for offline support and multi-layer caching
 const CACHE_VERSIONS = {
-  static: 'omkaar-portfolio-static-v1',
-  dynamic: 'omkaar-portfolio-dynamic-v1',
-  images: 'omkaar-portfolio-images-v1',
+  static: 'omkaar-portfolio-static-v2',
+  dynamic: 'omkaar-portfolio-dynamic-v2',
+  images: 'omkaar-portfolio-images-v2',
 };
 
 const STATIC_ASSETS = [
   '/',
   '/index.html',
-  '/vite.svg',
   '/manifest.json',
+  '/favicon.ico',
+  '/brand/logo-white.png',
+  '/brand/logo-black.png',
+  '/brand/icon-192.png',
 ];
 
 const CACHE_MAX_AGE = 7 * 24 * 60 * 60 * 1000; // 7 days

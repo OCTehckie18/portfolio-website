@@ -127,6 +127,17 @@ export default function PortfolioPage({ onSwitchView }) {
         <span className="titlebar-dot red" aria-hidden="true" />
         <span className="titlebar-dot yellow" aria-hidden="true" />
         <span className="titlebar-dot green" aria-hidden="true" />
+        <a
+          href="#"
+          className="page-home"
+          aria-label="Back to top"
+          onClick={(e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0 });
+          }}
+        >
+          <span className="brand-logo" aria-hidden="true" />
+        </a>
         <nav className="page-nav" aria-label="Sections" ref={navRef}>
           {SECTIONS.map((s) => (
             <a
@@ -341,8 +352,9 @@ export default function PortfolioPage({ onSwitchView }) {
         </Section>
 
         <footer className="page-footer">
-          <span>
-            © {new Date().getFullYear()} {OWNER.name}
+          <span className="page-footer-brand">
+            <span className="brand-logo" aria-hidden="true" />© {new Date().getFullYear()}{" "}
+            {OWNER.name}
           </span>
           <button type="button" className="page-link" onClick={onSwitchView}>
             Prefer the command line? Open the terminal &gt;_

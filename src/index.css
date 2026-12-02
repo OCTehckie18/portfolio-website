@@ -1686,3 +1686,88 @@ html:has(body.page-view) {
     scroll-behavior: auto;
   }
 }
+
+/* ================================================================
+   BRAND LOGO (OC monogram) — white on dark themes, black on light
+   ================================================================ */
+:root {
+  --logo: url("/brand/logo-white.png");
+}
+:root[data-theme="light"] {
+  --logo: url("/brand/logo-black.png");
+}
+
+.brand-logo {
+  display: inline-block;
+  height: 1em;
+  aspect-ratio: 1375 / 984;
+  background: var(--logo) center / contain no-repeat;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+/* Boot screen: logo above the boot log */
+.boot-overlay {
+  flex-direction: column;
+  gap: 28px;
+}
+.boot-logo {
+  height: 56px;
+  opacity: 0;
+  animation: fadeSlideIn 0.6s ease 0.1s forwards;
+}
+
+/* Terminal title bar */
+.titlebar-logo {
+  height: 0.85em;
+  margin-right: 8px;
+  margin-top: -2px;
+  opacity: 0.85;
+}
+
+/* Page view: logo doubles as a back-to-top link */
+.page-home {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 8px;
+  padding: 2px 4px;
+  border-radius: 4px;
+  font-size: 1.15rem;
+  opacity: 0.9;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.page-home:hover,
+.page-home:focus-visible {
+  opacity: 1;
+  transform: scale(1.08);
+  outline: none;
+}
+.page-home:focus-visible {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.page-footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.page-footer-brand .brand-logo {
+  height: 1.3em;
+  opacity: 0.7;
+}
+
+@media (max-width: 550px) {
+  .titlebar-logo {
+    display: none;
+  }
+  .boot-logo {
+    height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boot-logo {
+    opacity: 1;
+    animation: none;
+  }
+}
